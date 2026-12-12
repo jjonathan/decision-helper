@@ -141,8 +141,28 @@ function toggleLanguage() {
     elements.langToggle.textContent = t("langToggle");
     elements.resetBtn.title = t("resetTitle");
     document.documentElement.lang = state.lang;
+    updateI18nElements();
     render();
     saveState();
+}
+
+// Update all elements with data-i18n attributes
+function updateI18nElements() {
+    // Update elements with data-i18n
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[state.lang][key]) {
+            el.textContent = t(key);
+        }
+    });
+
+    // Update elements with data-i18n-placeholder
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (translations[state.lang][key]) {
+            el.placeholder = t(key);
+        }
+    });
 }
 
 // ============================================
@@ -494,6 +514,7 @@ function init() {
     elements.langToggle.textContent = t("langToggle");
     elements.modeToggle.textContent = t("modeToggleEdit");
     elements.resetBtn.title = t("resetTitle");
+    updateI18nElements();
     initEventListeners();
     render();
 }
