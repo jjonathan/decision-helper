@@ -256,6 +256,7 @@ function render() {
 
     // Update question input
     elements.questionInput.value = state.question;
+    elements.questionInput.placeholder = t("questionPlaceholder");
 
     // Update view question
     elements.viewQuestion.textContent = state.question || t("emptyQuestion");
