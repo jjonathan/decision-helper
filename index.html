@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Sandbox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title" data-i18n="title">Decision Sandbox</h1>
+            <div class="header-controls">
+                <button id="langToggle" class="btn btn-secondary" data-i18n="langToggle">PT-BR</button>
+                <button id="modeToggle" class="btn btn-primary" data-i18n="modeToggleEdit">View Mode</button>
+                <button id="resetBtn" class="btn btn-danger" data-i18n="resetBtn">Reset</button>
+            </div>
+        </header>
+
+        <!-- Edit Mode -->
+        <main id="editMode" class="edit-mode">
+            <!-- Question Input -->
+            <section class="section">
+                <label for="questionInput" class="label" data-i18n="questionLabel">What's your question?</label>
+                <input type="text" id="questionInput" class="input input-large" placeholder="e.g., What should I have for lunch?" data-i18n-placeholder="questionPlaceholder">
+            </section>
+
+            <!-- Choices Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="choicesTitle">Your Choices</h2>
+                    <span id="choiceCount" class="badge badge-info">0/4</span>
+                </div>
+                <div id="choicesContainer" class="choices-container">
+                    <!-- Dynamic choice cards go here -->
+                </div>
+                <button id="addChoiceBtn" class="btn btn-success" data-i18n="addChoice">+ Add Choice</button>
+            </section>
+        </main>
+
+        <!-- View Mode -->
+        <main id="viewMode" class="view-mode hidden">
+            <h2 id="viewQuestion" class="view-question"></h2>
+            <div id="viewChoicesContainer" class="view-choices-container">
+                <!-- Rendered choice cards go here -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" data-i18n="footer">
+            Decision Sandbox - A tool to help you visualize and compare your options
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
